@@ -1,0 +1,147 @@
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+  color: #333;
+}
+
+#mode-select, #parent-mode, #theme-mode, #game-screen {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+h1, h2 { text-align: center; }
+button {
+  padding: 10px 18px;
+  font-size: 16px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #4a148c;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #7b1fa2; }
+
+#wordInput {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+#theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+#theme-buttons button {
+  background: #0288d1;
+}
+#theme-buttons button:hover {
+  background: #0277bd;
+}
+
+#currentWord {
+  font-size: 48px;
+  text-align: center;
+  margin: 15px 0;
+  color: #d81b60;
+  font-weight: bold;
+}
+
+#charProgress {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #5d4037;
+}
+
+#userAnswer {
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+#pinyinBoard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px 0;
+}
+
+#pinyinBoard > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;                   /* 设为 0，不留空 */
+  width: 100%;
+  font-size: 0;             /* 移除子元素之间的空白 */
+}
+
+#shengmu-buttons button {
+  background: #bbdefb;
+  color: #0d47a1;
+}
+
+#yunmu-buttons button {
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+#pinyinBoard button {
+  padding: 12px 20px;        /* 原 6px/10px → ×2 */
+  border: 1px solid #aaa;
+  border-radius: 8px;        /* 稍微加大圆角，更协调 */
+  font-size: 28px;           /* 原 14px → ×2 */
+  cursor: pointer;
+  min-width: 72px;           /* 原 36px → ×2 */
+  transition: all 0.2s;
+  margin: 0;                 /* 关键：清除默认外边距 */
+  box-sizing: border-box;    /* 确保尺寸计算包含边框和内边距 */
+}
+
+#pinyinBoard button:hover {
+  transform: scale(1.03);   /* 稍微小一点的放大 */
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+pinyinBoard button.selected {
+  border: 3px solid #2196f3; /* 加粗边框更明显 */
+  font-weight: bold;
+  transform: scale(1.05);
+}
+
+.game-controls {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  font-size: 18px;
+}

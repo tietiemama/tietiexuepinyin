@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>拼音小课堂 · 终极版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 模式选择 -->
+  <div id="mode-select">
+    <h1>请选择学习模式</h1>
+    <button onclick="switchToParentMode()">👨‍👩‍👧 家长出题模式</button>
+    <button onclick="switchToThemeMode()">📚 主题闯关模式</button>
+  </div>
+
+  <!-- 家长模式 -->
+  <div id="parent-mode" style="display:none;">
+    <h2>家长出题模式</h2>
+    <p>请输入词语（用逗号或空格分隔）：</p>
+    <textarea id="wordInput" placeholder="例如：苹果,妈妈,学校,天空"></textarea><br>
+    <button onclick="startParentGame()">开始学习</button>
+    <button onclick="backToModeSelect()">返回</button>
+  </div>
+
+  <!-- 主题模式 -->
+  <div id="theme-mode" style="display:none;">
+    <h2>主题闯关模式</h2>
+    <p>请选择主题：</p>
+    <div id="theme-buttons"></div>
+    <button onclick="backToModeSelect()">返回</button>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="game-screen" style="display:none;">
+    <div id="currentWord">？？？</div>
+
+    <!-- 👇 新增：播放发音按钮 -->
+  <button id="speakBtn" onclick="speakCurrentWord()">🔊 听发音</button>
+  
+    <div id="charProgress">第 <span id="currentIndex">1</span> 个字 / 共 <span id="totalChars">1</span> 个字</div>
+    <div id="userAnswer">拼音：<span id="currentPinyinDisplay"></span></div>
+    
+    <div id="pinyinBoard">
+      <div id="shengmu-buttons"></div>
+      <div id="yunmu-buttons"></div>
+    </div>
+
+    <div class="game-controls">
+      <button id="prevBtn" onclick="prevChar()" disabled>上一字</button>
+      <button id="nextBtn" onclick="nextChar()" style="display:none;">下一字</button>
+      <button id="submitBtn" onclick="checkAnswer()" style="display:none;">提交答案</button>
+      <button onclick="resetSelection()">重选</button>
+    </div>
+  </div>
+
+  <!-- 彩蛋弹窗 -->
+  <div id="easterModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h2>🎉 彩蛋题答对啦！</h2>
+      <p>恭喜获得一张【10分钟动画片卡】！🎬</p>
+      <button onclick="closeEasterModal()">继续学习</button>
+    </div>
+  </div>
+
+  <!-- 词库和主逻辑 -->
+  <script src="word-banks.js"></script>
+  <script src="script.js"></script>
+  <script src="pinyin-map.js"></script>
+</body>
+</html>
